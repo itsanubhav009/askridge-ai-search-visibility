@@ -175,26 +175,29 @@ export function CheckRunner() {
       <Card data-testid="mode-strip">
         <CardHeader>
           <CardTitle>This deployment</CardTitle>
-          {status ? <Badge tone={status.live ? "lime" : "yellow"}>{status.live ? "Live mode" : "Demo mode"}</Badge> : null}
+          <Badge tone={status === null ? "paper" : status.live ? "lime" : "yellow"}>{status === null ? "Checking…" : status.live ? "Live mode" : "Demo mode"}</Badge>
         </CardHeader>
         <CardBody className="flex flex-col gap-3">
-          {status === null ? (
-            <p className="font-mono text-sm text-ink-soft">Checking which models are connected…</p>
-          ) : status.live ? (
-            <p>
-              Connected: {status.models.filter((m) => m.enabled).map((m) => `${MODEL_LABELS[m.id]} (${m.model})`).join(", ")}. Live runs are capped
-              at three a day per visitor.
-            </p>
-          ) : (
-            <p>
-              No model keys are set here, so a run does the half that needs no account: it writes the question set and fetches your site for the
-              four on-page checks. The three{" "}
-              <Link href="/samples" className="underline underline-offset-4">
-                sample reports
-              </Link>{" "}
-              show the full output.
-            </p>
-          )}
+          {/* The height is reserved so the answer landing does not shift the form below it. */}
+          <div className="min-h-[7rem] sm:min-h-[4rem]">
+            {status === null ? (
+              <p className="font-mono text-sm text-ink-soft">Checking which models are connected…</p>
+            ) : status.live ? (
+              <p>
+                Connected: {status.models.filter((m) => m.enabled).map((m) => `${MODEL_LABELS[m.id]} (${m.model})`).join(", ")}. Live runs are
+                capped at three a day per visitor.
+              </p>
+            ) : (
+              <p>
+                No model keys are set here, so a run does the half that needs no account: it writes the question set and fetches your site for
+                the four on-page checks. The three{" "}
+                <Link href="/samples" className="underline underline-offset-4">
+                  sample reports
+                </Link>{" "}
+                show the full output.
+              </p>
+            )}
+          </div>
           <ul className="flex flex-wrap gap-2">
             {MODEL_IDS.map((id) => {
               const entry = status?.models.find((m) => m.id === id)
