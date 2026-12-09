@@ -104,6 +104,8 @@ Mobile, run against the live URL.
 | `/report/sample-harbour-row-dental` | 100 | 100 | 100 | 100 |
 | `/check` | 100 | 100 | 100 | 100 |
 
+Measured with Lighthouse 13.7 against the production URL, mobile preset. `/` and `/check` each needed a second run: the first returned 99 for performance and a timed-out `robots.txt` fetch, both from this machine's network rather than the page.
+
 ## Image credits
 
 No stock photography is used. Every image in this repository is a screenshot of the app itself, composed by `scripts/shots.ts` and `scripts/cover.html`. The logo, the score meter and the device frames are hand-drawn SVG and CSS.
