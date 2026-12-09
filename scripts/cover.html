@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Askridge cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&display=block" rel="stylesheet" />
+<style>
+  :root { --paper:#FFFDF5; --sunk:#F7F3E6; --ink:#0A0A0A; --soft:#46433C; --yellow:#FFE14D; --blue:#2D5BFF; --lime:#B9F227; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body {
+    background: var(--paper); color: var(--ink); font-family: "Space Grotesk", sans-serif; overflow: hidden; position: relative;
+    background-image: linear-gradient(to right, rgba(10,10,10,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,10,.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .ink-sheet { position: absolute; inset: 0; background: var(--ink); }
+  .browser { position: absolute; background: var(--paper); border: 3px solid var(--ink); box-shadow: 14px 14px 0 0 var(--ink); overflow: hidden; }
+  .browser .bar { height: 36px; background: var(--sunk); display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 3px solid var(--ink); }
+  .browser .bar i { width: 11px; height: 11px; background: var(--paper); border: 2px solid var(--ink); display: block; }
+  .browser .bar span { margin-left: 14px; font: 600 12px "IBM Plex Mono", monospace; color: var(--soft); }
+  .browser img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 9px; background: var(--ink); border: 3px solid var(--ink); box-shadow: 14px 14px 0 0 rgba(10,10,10,.35); container-type: inline-size; }
+  .phone .scr { overflow: hidden; background: var(--paper); border: 2px solid var(--ink); }
+  .phone .status { height: 11cqw; display: flex; align-items: center; justify-content: space-between; padding: 1cqw 7cqw 0 7cqw; font: 600 4cqw "IBM Plex Mono", monospace; color: var(--ink); background: var(--yellow); border-bottom: 2px solid var(--ink); }
+  .phone img { display: block; width: 100%; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 0 var(--ink); font: 700 14px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .mark { display: flex; align-items: center; gap: 12px; }
+  .eyebrow { font: 700 13px "IBM Plex Mono", monospace; letter-spacing: .22em; text-transform: uppercase; background: var(--yellow); border: 2px solid var(--ink); padding: 5px 10px; display: inline-block; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  h1 { letter-spacing: -.035em; font-weight: 700; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 42, light = false) => `<div class="mark">
+  <svg width="${s}" height="${s}" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" fill="#FFE14D" stroke="#0A0A0A" stroke-width="2"/><path d="M5 25 L13 11 L19 21 L23 15 L29 25" fill="none" stroke="#0A0A0A" stroke-width="2.5"/><circle cx="23" cy="15" r="3" fill="#2D5BFF" stroke="#0A0A0A" stroke-width="2"/></svg>
+  <div style="font-size:${Math.round(s * 0.62)}px;font-weight:700;letter-spacing:-.04em;color:${light ? "#FFFDF5" : "#0A0A0A"}">Askridge</div></div>`
+const browser = (img, style, h, url = "askridge-ai-search-visibility.vercel.app") => `<div class="browser" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div>`
+const phone = (img, style, h) => `<div class="phone" style="${style}"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div></div>`
+const head = (code, title, sub) => `
+  <div style="position:absolute;left:0;right:0;top:0;height:392px;background:var(--paper);border-bottom:4px solid var(--ink)"></div>
+  <div style="position:absolute;left:88px;top:62px;right:88px">
+    <div style="display:flex;justify-content:space-between;align-items:center">${mark(38)}<p class="eyebrow">${code} · booleanworks.com</p></div>
+    <h1 style="font-size:58px;line-height:1.04;margin-top:34px;max-width:1320px">${title}</h1>
+    <p style="font-size:21px;line-height:1.45;margin-top:14px;color:var(--soft);max-width:1200px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `
+  <div style="position:absolute;left:0;right:0;top:0;height:16px;background:var(--yellow);border-bottom:3px solid var(--ink)"></div>
+  <div style="position:absolute;left:84px;top:92px;width:468px">
+    ${mark(48)}
+    <p class="eyebrow" style="margin-top:46px">AI search visibility</p>
+    <h1 style="font-size:60px;line-height:1.02;margin-top:20px">People stopped searching.<br>They started <span style="background:var(--yellow);box-shadow:4px 4px 0 var(--ink);padding:0 8px">asking</span>.</h1>
+    <p style="font-size:19px;line-height:1.5;margin-top:24px;color:var(--soft)">Ask Claude, ChatGPT, Gemini and Perplexity the ten questions your customers ask. See whether your business is named, where, and what to fix first.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">
+      <span class="pill" style="font-size:13px;padding:7px 12px">4 model adapters</span><span class="pill" style="font-size:13px;padding:7px 12px">PDF + share link</span><span class="pill" style="font-size:13px;padding:7px 12px">Score you can check by hand</span>
+    </div>
+    <p class="mono" style="margin-top:26px;font-size:12px;line-height:1.6;color:var(--soft)">40 × mentions + 25 × position<br>+ 15 × coverage + 10 × tone + 10 × site</p>
+  </div>
+  ${browser("desktop-report", "left:664px;top:92px;width:850px", 540)}
+  ${browser("desktop-report-fixes", "left:742px;top:672px;width:772px", 412)}
+  ${phone("mobile-report", "left:574px;top:560px;width:244px", 500)}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `
+  <div style="position:absolute;left:0;right:0;top:0;height:${og ? 10 : 14}px;background:var(--yellow);border-bottom:3px solid var(--ink)"></div>
+  <div style="position:absolute;left:54px;top:${og ? 62 : 78}px;width:${og ? 436 : 474}px">
+    ${mark(og ? 36 : 40)}
+    <p class="eyebrow" style="margin-top:${og ? 32 : 44}px;font-size:12px">AI search visibility</p>
+    <h1 style="font-size:${og ? 44 : 50}px;line-height:1.04;margin-top:16px">People stopped searching. They started <span style="background:var(--yellow);box-shadow:3px 3px 0 var(--ink);padding:0 6px">asking</span>.</h1>
+    <p style="font-size:${og ? 17 : 18}px;line-height:1.45;margin-top:18px;color:var(--soft)">See whether AI answers name your business — and what to fix first.</p>
+  </div>
+  ${browser("desktop-report", `left:${og ? 520 : 566}px;top:${og ? 62 : 78}px;width:${og ? 640 : 692}px`, og ? 404 : 456)}
+  ${phone("mobile-report", `left:${og ? 968 : 1042}px;top:${og ? 250 : 300}px;width:${og ? 186 : 204}px`, og ? 326 : 394)}`
+} else if (mode === "dribbble") {
+  html = `
+  <div style="position:absolute;left:0;right:0;top:0;height:18px;background:var(--blue);border-bottom:3px solid var(--ink)"></div>
+  ${browser("desktop-report", "left:66px;top:92px;width:940px", 580)}
+  ${browser("desktop-how-it-works", "left:182px;top:656px;width:884px", 480)}
+  ${phone("mobile-fixes", "left:1106px;top:92px;width:390px", 700)}
+  <div style="position:absolute;left:1106px;top:952px">${mark(48)}</div>`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div class="ink-sheet" style="top:392px"></div>
+  ${browser(q.get("shot"), "left:92px;top:332px;width:1416px", 828)}`
+} else if (mode === "phones") {
+  const shots = q.get("shots").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div class="ink-sheet" style="top:392px"></div>
+  ${shots.map((s, i) => phone(s, `left:${150 + i * 462}px;top:${i === 1 ? 322 : 362}px;width:378px`, 756)).join("")}`
+}
+document.body.innerHTML = html
+</script>
+</body>
+</html>
