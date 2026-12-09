@@ -99,7 +99,9 @@ export function ReportView({ report }: { report: Report }) {
       {/* masthead */}
       <Card className="shadow-brut-lg" data-testid="report-masthead">
         <CardHeader className="bg-ink text-paper">
-          <CardTitle className="text-paper">Visibility report</CardTitle>
+          <CardTitle as="p" className="text-paper">
+            Visibility report
+          </CardTitle>
           <Badge tone={report.mode === "demo" ? "yellow" : "lime"}>{report.mode === "demo" ? "Sample" : "Live run"}</Badge>
         </CardHeader>
         <CardBody className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-center">
@@ -182,7 +184,9 @@ export function ReportView({ report }: { report: Report }) {
             <p className="text-ink-soft">No model was connected for this run.</p>
           ) : (
             <>
-              <div className="h-56 w-full" aria-hidden="true">
+              {/* The chart repeats the list beside it. aria-hidden alone leaves
+                  Recharts' focusable surface in the tab order, so it is inert too. */}
+              <div className="h-56 w-full" aria-hidden="true" inert>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 16, right: 8, bottom: 0, left: -24 }}>
                     <XAxis dataKey="name" tick={{ fontFamily: "var(--font-plex-mono)", fontSize: 11, fill: "#0A0A0A" }} axisLine={{ stroke: "#0A0A0A", strokeWidth: 2 }} tickLine={false} interval={0} />

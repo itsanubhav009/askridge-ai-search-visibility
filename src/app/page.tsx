@@ -89,7 +89,9 @@ export default function HomePage() {
 
           <Card className="shadow-brut-lg">
             <CardHeader className="bg-ink text-paper">
-              <CardTitle className="text-paper">Sample · {featured.business.city}</CardTitle>
+              <CardTitle as="p" className="text-paper">
+                Sample · {featured.business.city}
+              </CardTitle>
               <span className="font-mono text-[0.68rem] tracking-[0.1em] uppercase">{formatDate(featured.createdAt)}</span>
             </CardHeader>
             <CardBody className="flex flex-col gap-5">
